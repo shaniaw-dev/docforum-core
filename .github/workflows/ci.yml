@@ -44,6 +44,7 @@ jobs:
         run: npm ci --prefix tools/lint
 
       - name: Check pinned actions (40-char SHA required, except local ./ actions)
+        working-directory: .
         run: node scripts/check-pinned-actions.mjs
 
       # Phase 8, issue #47: gate against high/critical advisories in
