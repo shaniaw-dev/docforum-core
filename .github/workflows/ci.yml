@@ -43,6 +43,10 @@ jobs:
       - name: Install lint toolchain
         run: npm ci --prefix tools/lint
 
+      - name: Check pinned actions (40-char SHA required, except local ./ actions)
+        working-directory: .
+        run: node scripts/check-pinned-actions.mjs
+
       # Phase 8, issue #47: gate against high/critical advisories in
       # production dependencies (`npm audit --omit=dev --audit-level=high`
       # semantics — see backend/scripts/audit-gate.mjs for the one
@@ -114,7 +118,7 @@ jobs:
       # `run: ` steps use the job's `working-directory: backend`, action steps
       # don't — hence the repo-root path here.
       - name: Upload coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@1746f4ab65b179e0ea60a494b83293b640dd5bba # v4
         with:
           name: coverage-report
           path: backend/coverage

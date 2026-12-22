@@ -9,7 +9,17 @@ architecture rules this file doesn't repeat).
 
 `package.json` declares the supported Node engines: `node: ^20.19.0 || ^22.12.0 || >=24.0.0` (matching production deployment on Node 22). CI runs unit tests and typecheck across Node 20, 22, and 24 via a test matrix, while integration tests run on the production version (Node 22).
 
+A `.nvmrc` at the repo root specifies Node 20 for nvm/fnm/Volta users.
+
 ## 1. Set up locally
+
+You need a local Postgres for `npm run dev` (see `infra/docker/`) — but
+**not** for the test suite: `npm run test` runs unit tests with no DB at
+all, and `npm run test:integration` spins up its own throwaway Postgres
+via the `embedded-postgres` devDependency (a prebuilt binary — no Docker,
+no manual setup). `npm run test:all` runs both.
+
+See `.editorconfig` and `.nvmrc` for tooling configuration.
 
 ```bash
 git clone https://github.com/DocForum/docforum-core.git
@@ -19,12 +29,6 @@ cp .env.example .env   # fill in DATABASE_URL, JWT_ACCESS_SECRET, JWT_REFRESH_SE
 npx prisma migrate deploy
 npm run dev             # → http://localhost:4000, GET /health to check
 ```
-
-You need a local Postgres for `npm run dev` (see `infra/docker/`) — but
-**not** for the test suite: `npm run test` runs unit tests with no DB at
-all, and `npm run test:integration` spins up its own throwaway Postgres
-via the `embedded-postgres` devDependency (a prebuilt binary — no Docker,
-no manual setup). `npm run test:all` runs both.
 
 ## 2. Find something to work on
 
